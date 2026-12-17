@@ -1,0 +1,45 @@
+:root {
+  --bg: #f7f7f5;
+  --surface: #ffffff;
+  --text: #191919;
+  --muted: #666666;
+  --border: #e3e3e0;
+  --accent: #257de0;
+  --error: #c0392b;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.55 system-ui, -apple-system, sans-serif; }
+main { max-width: 1040px; margin: 0 auto; padding: 40px 20px 80px; }
+h1 { margin: 0 0 4px; font-size: 26px; }
+.lede, .meta, .loading { color: var(--muted); }
+.meta { font-size: 13px; margin-bottom: 0; }
+
+textarea {
+  width: 100%; padding: 12px; font: inherit; border: 1px solid var(--border); border-radius: 8px;
+  background: var(--surface); resize: vertical;
+}
+.actions { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; margin-top: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+button { font: inherit; cursor: pointer; border-radius: 8px; border: 1px solid var(--border); }
+button[type="submit"] { background: var(--accent); color: #fff; border: none; padding: 8px 20px; }
+button:disabled { opacity: 0.5; cursor: default; }
+.chip { background: var(--surface); padding: 4px 10px; font-size: 13px; color: var(--muted); }
+
+.results { display: grid; gap: 16px; margin-top: 24px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; }
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 16px; }
+.chart { margin: 0; }
+figcaption { font-weight: 600; margin-bottom: 8px; text-transform: capitalize; }
+details summary { cursor: pointer; font-weight: 600; }
+details li { margin: 4px 0; word-break: break-all; }
+code { font-size: 12.5px; background: var(--bg); padding: 1px 4px; border-radius: 4px; }
+.error { color: var(--error); }
+
+.table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 8px 12px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+th { cursor: pointer; user-select: none; color: var(--muted); font-weight: 600; }
+td:nth-child(2) { text-transform: capitalize; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr:last-child td { border-bottom: none; }

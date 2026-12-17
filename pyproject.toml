@@ -1,0 +1,44 @@
+[project]
+name = "financial-research-agent"
+version = "0.1.0"
+description = "AI agent that researches public company financials from SEC EDGAR"
+requires-python = ">=3.12"
+dependencies = [
+    "claude-agent-sdk>=0.2.195",
+    "fastapi>=0.168",
+    "fastmcp>=4.2",
+    "httpx>=0.28",
+    "pandas>=2.2",
+    "pydantic>=2.10",
+    "pydantic-settings>=2.6",
+    "uvicorn>=0.30",
+]
+
+[project.optional-dependencies]
+dev = ["mypy", "pandas-stubs", "pytest", "ruff"]
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["financial_research_agent*"]
+
+[tool.setuptools.package-data]
+financial_research_agent = ["evals/golden_set.jsonl"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.mypy]
+python_version = "3.12"
+packages = ["financial_research_agent"]
+ignore_missing_imports = true
+check_untyped_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

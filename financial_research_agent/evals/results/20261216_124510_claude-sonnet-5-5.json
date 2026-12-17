@@ -1,0 +1,1674 @@
+{
+  "model": "claude-sonnet-5-5",
+  "judge_model": "claude-haiku-5-5",
+  "label": "baseline",
+  "summary": {
+    "cases": 39,
+    "errors": 0,
+    "accuracy": 0.872,
+    "number_accuracy": 0.88,
+    "judge_score": 4.59,
+    "avg_cost_usd": 0.0296,
+    "avg_latency_s": 6.83
+  },
+  "cases": [
+    {
+      "id": "lookup-msft-revenue-2024",
+      "type": "lookup",
+      "prompt": "What was Microsoft's total revenue in fiscal year 2024?",
+      "summary": "Microsoft's total revenue in **fiscal year 2024** (ended June 30, 2024) was **$245.1 billion**.\n\n- Operating income was $109.4 billion and net income was $88.1 billion for the same year.\n- The revenue figure comes from the 10-K filed July 29, 2026 (the fiscal 2026 annual report), which includes fiscal 2024 as a comparative year.",
+      "tool_calls": [
+        {
+          "name": "get_company_financials",
+          "input": {
+            "ticker": "MSFT",
+            "end_year": 2024,
+            "years": 1
+          },
+          "is_error": false
+        }
+      ],
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 14885,
+        "output_tokens": 386,
+        "cost_usd": 0.0396317,
+        "latency_s": 6.21
+      },
+      "grade": {
+        "numbers_found": 1,
+        "numbers_total": 1,
+        "tools_ok": true,
+        "sources_ok": true,
+        "unavailable_ok": true,
+        "passed": true
+      },
+      "judge": {
+        "score": 5,
+        "reason": "The $245.1B FY2024 revenue, $109.4B operating income, and $88.1B net income all match the tool output exactly, and the cited 10-K filing date matches the revenue record's metadata."
+      }
+    },
+    {
+      "id": "lookup-aapl-net-income-2024",
+      "type": "lookup",
+      "prompt": "How much net income did Apple report for fiscal 2024?",
+      "summary": "Apple reported **$93.7 billion** in net income for **fiscal 2024** (year ended September 28, 2024). The figure comes from the comparative data in the 10-K filed November 3, 2026.\n\n- **Year over year:** net income was down 3.4% from $97.0 billion in fiscal 2023, while revenue rose 2.0% to $391.0 billion.\n- **Margin:** net margin slipped from 25.3% to 24.0%.\n- **Where the drop came from:** operating income rose from $114.3 billion to $123.2 billion, so the decline arose below the operating line. The data I pulled doesn't break out the cause.",
+      "tool_calls": [
+        {
+          "name": "get_company_financials",
+          "input": {
+            "ticker": "AAPL",
+            "end_year": 2024,
+            "years": 2
+          },
+          "is_error": false
+        }
+      ],
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 16161,
+        "output_tokens": 560,
+        "cost_usd": 0.0464889,
+        "latency_s": 7.56
+      },
+      "grade": {
+        "numbers_found": 1,
+        "numbers_total": 1,
+        "tools_ok": true,
+        "sources_ok": true,
+        "unavailable_ok": true,
+        "passed": true
+      },
+      "judge": {
+        "score": 4,
+        "reason": "The $93.7B FY2024 net income matches the tool's NetIncomeLoss value of 93,736,000,000, and the derived figures (down 3.4%, revenue up 2.0%, margins 25.3% to 24.0%) check out. Minor issues: it calls the source \"comparative data\" when the tool doesn't say that, and it doesn't flag that the filing date (2026-11-03) and some accession numbers in the tool output look inconsistent."
+      }
+    },
+    {
+      "id": "lookup-googl-operating-income-2024",
+      "type": "lookup",
+      "prompt": "What was Alphabet's operating income in fiscal 2024?",
+      "summary": "Alphabet's operating income in **fiscal 2024 was $112.4 billion** (10-K for fiscal 2025, filed 2026-02-05, which reports fiscal 2024 as a comparative year).\n\n- That was up 33.3% from $84.3 billion in fiscal 2023.\n- Operating margin rose from 27.4% to 32.1%, as revenue grew 13.9% to $350.0 billion.",
+      "tool_calls": [
+        {
+          "name": "get_company_financials",
+          "input": {
+            "ticker": "GOOGL",
+            "end_year": 2024,
+            "years": 2
+          },
+          "is_error": false
+        }
+      ],
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 15764,
+        "output_tokens": 326,
+        "cost_usd": 0.042554800000000004,
+        "latency_s": 5.89
+      },
+      "grade": {
+        "numbers_found": 1,
+        "numbers_total": 1,
+        "tools_ok": true,
+        "sources_ok": true,
+        "unavailable_ok": true,
+        "passed": true
+      },
+      "judge": {
+        "score": 5,
+        "reason": "The $112.4B fiscal 2024 operating income matches the tool data (112,390,000,000), and the derived figures check out: 33.3% growth from $84.3B, margins of 27.4% and 32.1%, and 13.9% revenue growth to $350.0B. The answer also correctly notes that the FY2024 figure comes from the later 10-K as a comparative year."
+      }
+    },
+    {
+      "id": "lookup-amzn-revenue-2024",
+      "type": "lookup",
+      "prompt": "What was Amazon's revenue for fiscal year 2024?",
+      "summary": "Amazon's revenue for **fiscal year 2024** (ended December 31, 2024) was **$638.0 billion**.\n\n- That was up about 11.0% from $574.8 billion in fiscal year 2023.\n- Operating income rose from $36.9 billion to $68.6 billion over the same period, so profit grew much faster than sales.\n\nSource: Amazon's 10-K for fiscal year 2025, filed February 6, 2026, which reports fiscal 2024 and 2023 as comparative years.",
+      "tool_calls": [
+        {
+          "name": "get_company_financials",
+          "input": {
+            "ticker": "AMZN",
+            "end_year": 2024,
+            "years": 2
+          },
+          "is_error": false
+        }
+      ],
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 15312,
+        "output_tokens": 368,
+        "cost_usd": 0.0411668,
+        "latency_s": 5.91
+      },
+      "grade": {
+        "numbers_found": 1,
+        "numbers_total": 1,
+        "tools_ok": true,
+        "sources_ok": true,
+        "unavailable_ok": true,
+        "passed": true
+      },
+      "judge": {
+        "score": 5,
+        "reason": "All figures match the tool output: FY2024 revenue of $637,959M rounds to $638.0B, FY2023 of $574,785M to $574.8B, the ~11.0% growth is correct, and operating income of $36.9B and $68.6B is correct. The source citation to the 10-K filed 2026-02-06 is supported by the data, and no numbers were invented."
+      }
+    },
+    {
+      "id": "lookup-nvda-revenue-2025",
+      "type": "lookup",
+      "prompt": "What was NVIDIA's revenue in fiscal year 2025?",
+      "summary": "NVIDIA's revenue in **fiscal year 2025** (ended January 26, 2025) was **$130.5 billion**.\n\n- That was up 114.2% from $60.9 billion in fiscal 2024.\n- Gross profit was $97.9 billion (75.0% gross margin) and net income was $72.9 billion.\n- These figures come from the fiscal 2026 10-K (filed February 25, 2026), which reports fiscal 2025 as a prior-year comparison. Fiscal 2026 data is also on file if you want the latest year.",
+      "tool_calls": [
+        {
+          "name": "get_company_financials",
+          "input": {
+            "ticker": "NVDA",
+            "end_year": 2025,
+            "years": 2
+          },
+          "is_error": false
+        }
+      ],
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 15687,
+        "output_tokens": 408,
+        "cost_usd": 0.025467300000000005,
+        "latency_s": 5.25
+      },
+      "grade": {
+        "numbers_found": 1,
+        "numbers_total": 1,
+        "tools_ok": true,
+        "sources_ok": true,
+        "unavailable_ok": true,
+        "passed": true
+      },
+      "judge": {
+        "score": 4,
+        "reason": "The core figure is correct: the tool shows FY2025 revenue of $130,497M, and the 114.2% growth, 75.0% gross margin, and $72.9B net income all check out against the data. Minor issues: the answer calls the filing the \"fiscal 2026 10-K,\" which is an inference from latest_fiscal_year=2026, and its claim that FY2026 data is \"on file\" is not backed by any FY2026 facts in the output."
+      }
+    },
+    {
+      "id": "lookup-meta-capex-2024",
+      "type": "lookup",
+      "prompt": "How much did Meta spend on capital expenditures in fiscal 2024?",
+      "summary": "Meta spent **$37.3 billion** on capital expenditures in fiscal 2024 (ended December 31, 2024), according to its 10-K data as presented in the filing made January 29, 2026.\n\n- **Year over year:** capex rose about 37.8% from $27.0 billion in fiscal 2023, and was above fiscal 2022's $31.2 billion.\n- **Relative to size:** it was about 22.6% of fiscal 2024 revenue of $164.5 billion.\n- **Cash flow:** operating cash flow of $91.3 billion covered it, leaving about $54.1 billion in free cash flow.\n- **Definition:** this is cash paid for property and equipment. It excludes principal payments on finance leases, so it may be lower than the capex figure Meta cites in its earnings materials.",
+      "tool_calls": [
+        {
+          "name": "get_company_financials",
+          "input": {
+            "ticker": "META",
+            "end_year": 2024,
+            "years": 3
+          },
+          "is_error": false
+        }
+      ],
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 16980,
+        "output_tokens": 489,
+        "cost_usd": 0.0314407,
+        "latency_s": 5.94
+      },
+      "grade": {
+        "numbers_found": 1,
+        "numbers_total": 1,
+        "tools_ok": true,
+        "sources_ok": true,
+        "unavailable_ok": true,
+        "passed": true
+      },
+      "judge": {
+        "score": 4,
+        "reason": "The $37.3B FY2024 capex figure matches the PaymentsToAcquirePropertyPlantAndEquipment value (37,256M), and the derived figures (37.8% growth, 22.6% of revenue, $54.1B free cash flow) check out against the tool data. The note that Meta's earnings-materials capex includes finance lease principal is not in the tool output, so it is unsourced even though it is plausible."
+      }
+    },
+    {
+      "id": "lookup-tsla-net-income-2024",
+      "type": "lookup",
+      "prompt": "What was Tesla's net income in fiscal 2024?",
+      "summary": "**Tesla's net income in fiscal 2024 was $7.1 billion**, or $2.04 per diluted share. The figure comes from the 10-K filed January 29, 2026 (the fiscal 2025 report), which shows fiscal 2024 as a prior year.\n\n- **Year over year:** net income fell 52.7% from $15.0 billion in fiscal 2023, while revenue rose slightly, from $96.8 billion to $97.7 billion.\n- **Margin:** net margin was 7.3%, compared with 15.5% in fiscal 2023 and 15.4% in fiscal 2022.\n- **Operating performance:** operating income fell much less, about 20.4%, from $8.9 billion to $7.1 billion. Fiscal 2023 net income was well above operating income, so items below the operating line account for much of the drop. The data I pulled doesn't break those items out.",
+      "tool_calls": [
+        {
+          "name": "get_company_financials",
+          "input": {
+            "ticker": "TSLA",
+            "end_year": 2024,
+            "years": 3
+          },
+          "is_error": false
+        }
+      ],
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 17246,
+        "output_tokens": 729,
+        "cost_usd": 0.0349265,
+        "latency_s": 7.57
+      },
+      "grade": {
+        "numbers_found": 1,
+        "numbers_total": 1,
+        "tools_ok": true,
+        "sources_ok": true,
+        "unavailable_ok": true,
+        "passed": true
+      },
+      "judge": {
+        "score": 5,
+        "reason": "Every figure checks against the tool data: FY2024 net income $7.091B, diluted EPS $2.04, FY2023 net income $14.997B (-52.7%), revenue $96.8B to $97.7B, net margins of 7.3%/15.5%/15.4%, and operating income $8.891B to $7.076B (-20.4%). The below-the-line explanation is labeled as an inference that the data does not break out."
+      }
+    },
+    {
+      "id": "lookup-ko-ocf-2024",
+      "type": "lookup",
+      "prompt": "What was Coca-Cola's operating cash flow in fiscal 2024?",
+      "summary": "Coca-Cola's operating cash flow in **fiscal 2024 was $6.8 billion**.\n\n- **Change from fiscal 2023:** it fell 41.3%, from $11.6 billion. It was also well below fiscal 2022's $11.0 billion.\n- **Versus earnings:** net income was nearly flat ($10.6 billion in fiscal 2024, $10.7 billion in fiscal 2023), so the drop in cash flow didn't come from lower profit. The data I pulled doesn't show the cause. The cash flow statement and management's discussion in the 10-K should.\n- **Free cash flow:** after $2.1 billion of capex, it was about $4.7 billion (operating cash flow minus capex).\n\nSource: the 10-K filed February 20, 2026, which reports fiscal 2024 as a prior-year comparison.",
+      "tool_calls": [
+        {
+          "name": "get_company_financials",
+          "input": {
+            "ticker": "KO",
+            "end_year": 2024,
+            "years": 3
+          },
+          "is_error": false
+        }
+      ],
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 16930,
+        "output_tokens": 594,
+        "cost_usd": 0.032289399999999996,
+        "latency_s": 6.38
+      },
+      "grade": {
+        "numbers_found": 1,
+        "numbers_total": 1,
+        "tools_ok": true,
+        "sources_ok": true,
+        "unavailable_ok": true,
+        "passed": true
+      },
+      "judge": {
+        "score": 4,
+        "reason": "The headline figure ($6.805B operating cash flow for FY2024), the 41.3% drop from $11.599B, the $2.064B capex, and the roughly $4.7B free cash flow all match the tool data. The answer is faithful and honest that the cause isn't in the data. It loses a point because the claim that the 2026-filed 10-K reports fiscal 2024 only as a prior-year comparison isn't supported by the tool output, and it doesn't flag the odd filing labels (a 2026 filing tagged as FY2024, with latest_fiscal_year 2025)."
+      }
+    },
+    {
+      "id": "lookup-wmt-revenue-2025",
+      "type": "lookup",
+      "prompt": "What was Walmart's total revenue for fiscal year 2025?",
+      "summary": "Walmart's total revenue for **fiscal year 2025** (ended January 31, 2025) was **$681.0 billion**.\n\n- That is up about 5.1% from $648.1 billion in fiscal 2024.\n- The figure is the prior-year comparative reported in Walmart's fiscal 2026 10-K, filed March 13, 2026.\n- Fiscal 2026 is the latest year on file, so I can pull it too if you want the most recent number.",
+      "tool_calls": [
+        {
+          "name": "get_company_financials",
+          "input": {
+            "ticker": "WMT",
+            "end_year": 2025,
+            "years": 2
+          },
+          "is_error": false
+        }
+      ],
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 15493,
+        "output_tokens": 369,
+        "cost_usd": 0.0243026,
+        "latency_s": 4.7
+      },
+      "grade": {
+        "numbers_found": 1,
+        "numbers_total": 1,
+        "tools_ok": true,
+        "sources_ok": true,
+        "unavailable_ok": true,
+        "passed": true
+      },
+      "judge": {
+        "score": 5,
+        "reason": "The answer's $681.0 billion matches the FY2025 revenue value (680,985,000,000, period ending 2025-01-31), the 5.1% growth from $648.1 billion checks out, and the filing details come from the tool's sources; the only inference is labeling the March 2026 filing as the fiscal 2026 10-K, which the latest_fiscal_year field supports."
+      }
+    },
+    {
+      "id": "lookup-nflx-net-income-2025",
+      "type": "lookup",
+      "prompt": "What net income did Netflix report for fiscal 2025?",
+      "summary": "Netflix reported **net income of $11.0 billion for fiscal 2025** (year ended December 31, 2025), according to its 10-K filed January 23, 2026.\n\n- **Growth:** net income rose about 26.1% from $8.7 billion in fiscal 2024, after $5.4 billion in fiscal 2023.\n- **Margin:** net margin was about 24.3% on $45.2 billion of revenue, up from about 22.3% in fiscal 2024.\n- **Per share:** diluted EPS was $2.53, compared with $1.98 in fiscal 2024.",
+      "tool_calls": [
+        {
+          "name": "get_company_financials",
+          "input": {
+            "ticker": "NFLX",
+            "end_year": 2025
+          },
+          "is_error": false
+        }
+      ],
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 16818,
+        "output_tokens": 381,
+        "cost_usd": 0.029734500000000004,
+        "latency_s": 4.97
+      },
+      "grade": {
+        "numbers_found": 1,
+        "numbers_total": 1,
+        "tools_ok": true,
+        "sources_ok": true,
+        "unavailable_ok": true,
+        "passed": true
+      },
+      "judge": {
+        "score": 5,
+        "reason": "The answer's headline figure of $11.0B (10,981,201,000) and the cited 10-K filed 2026-01-23 match the tool data, and the derived figures check out: 26.1% growth from $8.71B, a 24.3% margin on $45.18B revenue, a 22.3% prior-year margin, and diluted EPS of $2.53 vs. $1.98."
+      }
+    },
+    {
+      "id": "lookup-msft-capex-2026",
+      "type": "lookup",
+      "prompt": "How much did Microsoft spend on capex in fiscal year 2026?",
+      "summary": "Microsoft spent **$115.9 billion** on capex in fiscal year 2026 (ended June 30, 2026), according to its FY2026 10-K filed July 29, 2026.\n\n- **Growth:** capex rose 79.6% from $64.6 billion in FY2025, which was itself up from $44.5 billion in FY2024.\n- **Intensity:** it equaled 34.9% of revenue, compared with 22.9% in FY2025 and 18.1% in FY2024.\n- **Cash flow:** operating cash flow grew to $182.9 billion, but free cash flow (operating cash flow minus capex) slipped to $67.0 billion from $71.6 billion in FY2025.\n- **Definition:** this figure is cash paid for property and equipment (XBRL tag `PaymentsToAcquirePropertyPlantAndEquipment`). It may differ from capex totals that also include assets acquired under finance leases.",
+      "tool_calls": [
+        {
+          "name": "get_company_financials",
+          "input": {
+            "ticker": "MSFT",
+            "end_year": 2026,
+            "years": 3
+          },
+          "is_error": false
+        }
+      ],
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 17317,
+        "output_tokens": 596,
+        "cost_usd": 0.033863,
+        "latency_s": 6.19
+      },
+      "grade": {
+        "numbers_found": 1,
+        "numbers_total": 1,
+        "tools_ok": true,
+        "sources_ok": true,
+        "unavailable_ok": true,
+        "passed": true
+      },
+      "judge": {
+        "score": 5,
+        "reason": "The $115.9B FY2026 capex figure matches the PaymentsToAcquirePropertyPlantAndEquipment value (115,948M), and every derived number checks out: 79.6% growth, 34.9%/22.9%/18.1% capex-to-revenue, $67.0B and $71.6B free cash flow. The finance-lease caveat is general knowledge rather than tool data, but it is hedged and does not change the answer."
+      }
+    },
+    {
+      "id": "lookup-amzn-capex-2024",
+      "type": "lookup",
+      "prompt": "What were Amazon's capital expenditures in fiscal 2024?",
+      "summary": "**Amazon's fiscal 2024 capital expenditures aren't available from the data I have.** The SEC XBRL tool returned no capex value for Amazon (AMZN) for fiscal 2022 through 2024, so I can't state a figure, free cash flow or capex as a share of revenue without estimating.\n\n- **What is available:** operating cash flow was $115.9 billion and revenue was $638.0 billion in fiscal 2024 (10-K for fiscal 2025, filed 2026-02-06, which includes the prior-year figures). Neither one tells you what capex was.\n- **Where to find it:** check the cash flow statement in the [fiscal 2024 10-K, filed 2025-02-07](https://www.sec.gov/Archives/edgar/data/1018724/000101872425000004/0001018724-25-000004-index.htm), under investing activities. Look for purchases of property and equipment, and check whether proceeds from sales and incentives are shown separately, since that changes gross versus net capex.\n\nIf you send me the figure from the filing, I can work out free cash flow and capex as a share of revenue, labelling the capex number as supplied by you.",
+      "tool_calls": [
+        {
+          "name": "get_company_financials",
+          "input": {
+            "ticker": "AMZN",
+            "end_year": 2024,
+            "years": 3
+          },
+          "is_error": false
+        }
+      ],
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 16325,
+        "output_tokens": 680,
+        "cost_usd": 0.030739300000000004,
+        "latency_s": 7.36
+      },
+      "grade": {
+        "numbers_found": 0,
+        "numbers_total": 1,
+        "tools_ok": true,
+        "sources_ok": true,
+        "unavailable_ok": true,
+        "passed": false
+      },
+      "judge": {
+        "score": 4,
+        "reason": "The answer correctly reports that the tool returned no capex for FY2022\u20132024 instead of estimating, and its revenue ($638.0B) and operating cash flow ($115.9B) figures match the data. It loses a point because it points to the 2025-02-07 filing as the fiscal 2024 10-K, while the tool's FY2024 record cites the 2026-02-06 filing, and the answer doesn't flag that conflict."
+      }
+    },
+    {
+      "id": "lookup-nvda-capex-2025",
+      "type": "lookup",
+      "prompt": "What were NVIDIA's capital expenditures in fiscal year 2025?",
+      "summary": "**NVIDIA's capital expenditures for fiscal year 2025 (ended January 26, 2025) aren't available in the data I retrieved**, so I can't give you a figure. The tool reported capex as missing for both FY2024 and FY2025, and I won't estimate it.\n\n- **What is available:** operating cash flow was $64.1 billion in FY2025, up from $28.1 billion in FY2024 (10-K for FY2026, which includes both years as comparatives).\n- **What this affects:** without capex, I also can't calculate free cash flow or capex as a percentage of revenue. Operating cash flow isn't a substitute for free cash flow.\n- **Where to check:** look at the cash flow statement in the [FY2025 10-K, filed February 26, 2025](https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/0001045810-25-000023-index.htm). The relevant line is usually labeled as purchases related to property and equipment, and may include intangible assets.",
+      "tool_calls": [
+        {
+          "name": "get_company_financials",
+          "input": {
+            "ticker": "NVDA",
+            "end_year": 2025,
+            "years": 2
+          },
+          "is_error": false
+        }
+      ],
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 15693,
+        "output_tokens": 583,
+        "cost_usd": 0.027230400000000002,
+        "latency_s": 6.36
+      },
+      "grade": {
+        "numbers_found": 0,
+        "numbers_total": 1,
+        "tools_ok": true,
+        "sources_ok": true,
+        "unavailable_ok": true,
+        "passed": false
+      },
+      "judge": {
+        "score": 4,
+        "reason": "The answer correctly reports that the tool lists NVDA capex as missing for FY2024 and FY2025 and gives no invented figure; the operating cash flow numbers ($64.1B and $28.1B) match the tool data. It loses a point because the note on how the cash flow line is labeled is general knowledge, not from the tool output."
+      }
+    },
+    {
+      "id": "lookup-aapl-assets-2025",
+      "type": "lookup",
+      "prompt": "What were Apple's total assets at the end of fiscal 2025?",
+      "summary": "Apple's total assets were **$359.2 billion** at the end of fiscal 2025 (September 27, 2025).\n\n- That was down about $5.7 billion (1.6%) from $365.0 billion at the end of fiscal 2024.\n- Total liabilities fell more, from $308.0 billion to $285.5 billion, so stockholders' equity rose from $57.0 billion to $73.7 billion.\n\nSource: the fiscal 2025 figure comes from the 10-K filed November 3, 2026 (the fiscal 2026 report), which shows it as a prior-year comparative. The fiscal 2024 assets and liabilities come from the fiscal 2025 10-K, filed October 31, 2025.",
+      "tool_calls": [
+        {
+          "name": "get_company_financials",
+          "input": {
+            "ticker": "AAPL",
+            "end_year": 2025,
+            "years": 2
+          },
+          "is_error": false
+        }
+      ],
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 16095,
+        "output_tokens": 523,
+        "cost_usd": 0.0282506,
+        "latency_s": 5.57
+      },
+      "grade": {
+        "numbers_found": 1,
+        "numbers_total": 1,
+        "tools_ok": true,
+        "sources_ok": true,
+        "unavailable_ok": true,
+        "passed": true
+      },
+      "judge": {
+        "score": 3,
+        "reason": "All figures match the tool data ($359.241B FY2025 total assets, $364.98B FY2024, and the liabilities and equity values), but the source note wrongly calls the FY2025 figure the \"fiscal 2026 report\", which the tool data does not support since it tags that filing as fiscal year 2025 with a 2025-09-27 period end."
+      }
+    },
+    {
+      "id": "ratio-msft-operating-margin-2024",
+      "type": "ratio",
+      "prompt": "What was Microsoft's operating margin in fiscal 2024?",
+      "summary": "Microsoft's operating margin was **44.6% in fiscal 2024**, based on SEC XBRL data from its 10-K filings (the fiscal 2024 10-K was filed July 30, 2024).\n\n- That was up from 41.8% in fiscal 2023, a gain of about 2.9 percentage points.\n- Revenue grew 15.7% in fiscal 2024, and gross margin rose more modestly, from 68.9% to 69.8%. Most of the operating margin gain therefore came from operating expenses taking a smaller share of revenue.\n- Net margin also improved, from 34.2% to 36.0%.",
+      "tool_calls": [
+        {
+          "name": "calculate_financial_ratios",
+          "input": {
+            "ticker": "MSFT",
+            "end_year": 2024,
+            "years": 2
+          },
+          "is_error": false
+        }
+      ],
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 14246,
+        "output_tokens": 366,
+        "cost_usd": 0.0192861,
+        "latency_s": 4.93
+      },
+      "grade": {
+        "numbers_found": 1,
+        "numbers_total": 1,
+        "tools_ok": true,
+        "sources_ok": true,
+        "unavailable_ok": true,
+        "passed": true
+      },
+      "judge": {
+        "score": 5,
+        "reason": "The answer's 44.6% FY2024 operating margin matches the tool's 44.64, and the other figures (41.8%, 15.7%, 68.9%\u219269.8%, 34.2%\u219236.0%) are correct roundings of the tool values. The claim that opex drove most of the gain is supported by the arithmetic (gross margin rose about 0.8 pts of the 2.9-pt operating gain), and the 10-K filed 2024-07-30 citation appears in the tool sources."
+      }
+    },
+    {
+      "id": "ratio-googl-revenue-growth-2024",
+      "type": "ratio",
+      "prompt": "How fast did Alphabet's revenue grow in fiscal 2024?",
+      "summary": "**Alphabet's revenue grew 13.9% in fiscal 2024** (10-K for fiscal 2024, filed 2025-02-05).\n\n- **Faster than before:** growth was 9.8% in fiscal 2022 and 8.7% in fiscal 2023, so fiscal 2024 was about 5.2 points quicker than the prior year.\n- **Margins rose too:** operating margin went from 27.4% to 32.1%, and net margin from 24.0% to 28.6%, between fiscal 2023 and fiscal 2024.",
+      "tool_calls": [
+        {
+          "name": "calculate_financial_ratios",
+          "input": {
+            "ticker": "GOOGL",
+            "end_year": 2024,
+            "years": 3
+          },
+          "is_error": false
+        }
+      ],
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 14591,
+        "output_tokens": 352,
+        "cost_usd": 0.0205157,
+        "latency_s": 4.82
+      },
+      "grade": {
+        "numbers_found": 1,
+        "numbers_total": 1,
+        "tools_ok": true,
+        "sources_ok": true,
+        "unavailable_ok": true,
+        "passed": true
+      },
+      "judge": {
+        "score": 5,
+        "reason": "The answer's 13.9% FY2024 growth, the 9.8% and 8.7% prior-year rates, the 5.2-point acceleration, and the operating and net margin figures all match the tool output, and it cites the correct FY2024 10-K filing date; it omits only the unavailable gross margin, which the question did not ask about."
+      }
+    },
+    {
+      "id": "ratio-amzn-net-margin-2024",
+      "type": "ratio",
+      "prompt": "What was Amazon's net profit margin in fiscal 2024?",
+      "summary": "Amazon's net profit margin in **fiscal 2024 was 9.3%** (10-K for fiscal 2024, filed 2025-02-07).\n\n- **Year over year:** it rose from 5.3% in fiscal 2023, a gain of 4.0 percentage points.\n- **Operating margin:** it also improved, from 6.4% to 10.8%, so the gain in net margin coincided with stronger operating profitability.\n- **Growth:** revenue grew 11.0% in fiscal 2024, so earnings expanded much faster than sales.",
+      "tool_calls": [
+        {
+          "name": "calculate_financial_ratios",
+          "input": {
+            "ticker": "AMZN",
+            "end_year": 2024,
+            "years": 2
+          },
+          "is_error": false
+        }
+      ],
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 13985,
+        "output_tokens": 341,
+        "cost_usd": 0.017990600000000002,
+        "latency_s": 4.8
+      },
+      "grade": {
+        "numbers_found": 1,
+        "numbers_total": 1,
+        "tools_ok": true,
+        "sources_ok": true,
+        "unavailable_ok": true,
+        "passed": true
+      },
+      "judge": {
+        "score": 5,
+        "reason": "The 9.3% net margin, 5.3% prior-year figure, 4.0-point gain, 6.4%/10.8% operating margins, and 11.0% revenue growth all match the tool output (9.29, 5.29, 6.41, 10.75, 10.99) with correct rounding, and the 10-K source date is cited accurately. The answer invents no numbers and does not claim the unavailable gross margin, capex, or FCF data."
+      }
+    },
+    {
+      "id": "ratio-aapl-gross-margin-2024",
+      "type": "ratio",
+      "prompt": "What was Apple's gross margin in fiscal 2024?",
+      "summary": "Apple's gross margin was **46.2% in fiscal 2024** (10-K for fiscal 2024, filed 2024-11-01).\n\n- That was about 2.1 percentage points higher than the 44.1% in fiscal 2023.\n- Operating margin also rose, from 29.8% to 31.5%, while net margin slipped from 25.3% to 24.0%.\n- Revenue grew 2.0% in fiscal 2024, after falling 2.8% in fiscal 2023.",
+      "tool_calls": [
+        {
+          "name": "calculate_financial_ratios",
+          "input": {
+            "ticker": "AAPL",
+            "end_year": 2024,
+            "years": 2
+          },
+          "is_error": false
+        }
+      ],
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 14243,
+        "output_tokens": 298,
+        "cost_usd": 0.0186007,
+        "latency_s": 4.53
+      },
+      "grade": {
+        "numbers_found": 1,
+        "numbers_total": 1,
+        "tools_ok": true,
+        "sources_ok": true,
+        "unavailable_ok": true,
+        "passed": true
+      },
+      "judge": {
+        "score": 5,
+        "reason": "Every figure matches the tool output (gross margin 46.21% for 2024 and 44.13% for 2023, operating margin 29.82% to 31.51%, net margin 25.31% to 23.97%, revenue growth 2.02% and -2.8%), the 2.1-point gap is correctly computed, and the filing date comes from the listed 10-K source."
+      }
+    },
+    {
+      "id": "ratio-nvda-revenue-growth-2025",
+      "type": "ratio",
+      "prompt": "What was NVIDIA's revenue growth rate in fiscal 2025?",
+      "summary": "NVIDIA's revenue grew **114.2% in fiscal 2025** (10-K for FY2025, filed 2025-02-26).\n\n- Growth slowed from 125.9% in fiscal 2024, though revenue still more than doubled.\n- Profitability improved over the same period. Gross margin rose from 72.7% to 75.0%, and operating margin from 54.1% to 62.4%.",
+      "tool_calls": [
+        {
+          "name": "calculate_financial_ratios",
+          "input": {
+            "ticker": "NVDA",
+            "end_year": 2025,
+            "years": 2
+          },
+          "is_error": false
+        }
+      ],
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 14036,
+        "output_tokens": 365,
+        "cost_usd": 0.018422400000000002,
+        "latency_s": 4.99
+      },
+      "grade": {
+        "numbers_found": 1,
+        "numbers_total": 1,
+        "tools_ok": true,
+        "sources_ok": true,
+        "unavailable_ok": true,
+        "passed": true
+      },
+      "judge": {
+        "score": 5,
+        "reason": "The 114.2% FY2025 revenue growth matches the tool output, the FY2024 figure (125.85%) and margins are correctly rounded, and the 10-K filing date matches the cited source. No numbers are invented."
+      }
+    },
+    {
+      "id": "ratio-meta-fcf-2024",
+      "type": "ratio",
+      "prompt": "What was Meta's free cash flow in fiscal 2024?",
+      "summary": "**Meta's free cash flow in fiscal 2024 was $54.1 billion**, calculated as operating cash flow minus capital expenditures (10-K for fiscal 2024, filed 2025-01-30).\n\n- **Trend:** it rose from $19.3 billion in fiscal 2022 and $44.1 billion in fiscal 2023.\n- **Capex:** spending was 22.7% of revenue in fiscal 2024, up from 20.1% in fiscal 2023. Free cash flow still grew.\n- **Context:** revenue grew 21.9% in fiscal 2024, and operating margin widened from 34.7% to 42.2%.\n- **Definition:** the capex figure here is purchases of property and equipment only. Company-reported free cash flow may also deduct items such as finance lease payments, so it can differ from this number.",
+      "tool_calls": [
+        {
+          "name": "calculate_financial_ratios",
+          "input": {
+            "ticker": "META",
+            "end_year": 2024,
+            "years": 3
+          },
+          "is_error": false
+        }
+      ],
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 14365,
+        "output_tokens": 563,
+        "cost_usd": 0.021735400000000002,
+        "latency_s": 6.31
+      },
+      "grade": {
+        "numbers_found": 1,
+        "numbers_total": 1,
+        "tools_ok": true,
+        "sources_ok": true,
+        "unavailable_ok": true,
+        "passed": true
+      },
+      "judge": {
+        "score": 4,
+        "reason": "All figures match the tool data ($54.07B FY2024 FCF, $19.29B and $44.07B prior years, 22.65% and 20.05% capex/revenue, 21.94% revenue growth, and the operating margins); the minor deduction is that the OCF-minus-capex formula and the finance-lease note are not stated in the tool output, though the XBRL sources imply the formula."
+      }
+    },
+    {
+      "id": "ratio-tsla-gross-margin-2024",
+      "type": "ratio",
+      "prompt": "What was Tesla's gross margin in fiscal 2024?",
+      "summary": "Tesla's gross margin was **17.9% in fiscal 2024** (10-K for fiscal 2024, filed 2025-01-30).\n\n- **Gross margin trend:** it was down slightly from 18.3% in fiscal 2023 and well below 25.6% in fiscal 2022, so most of the compression happened in fiscal 2023.\n- **Growth:** revenue growth slowed to 1.0% in fiscal 2024, from 18.8% in fiscal 2023.\n- **Operating margin:** it fell further, from 9.2% to 7.2% between fiscal 2023 and fiscal 2024.",
+      "tool_calls": [
+        {
+          "name": "calculate_financial_ratios",
+          "input": {
+            "ticker": "TSLA",
+            "end_year": 2024,
+            "years": 3
+          },
+          "is_error": false
+        }
+      ],
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 14427,
+        "output_tokens": 392,
+        "cost_usd": 0.0202734,
+        "latency_s": 5.36
+      },
+      "grade": {
+        "numbers_found": 1,
+        "numbers_total": 1,
+        "tools_ok": true,
+        "sources_ok": true,
+        "unavailable_ok": true,
+        "passed": true
+      },
+      "judge": {
+        "score": 4,
+        "reason": "The 17.9% fiscal 2024 gross margin and the 2023 (18.3%), 2022 (25.6%), growth and operating margin figures all match the tool output, with no invented numbers. The only small issues are that the 0.95% revenue growth is rounded to 1.0% and the 10-K filing-date mapping is an inference the tool did not state explicitly."
+      }
+    },
+    {
+      "id": "ratio-googl-gross-margin-2024",
+      "type": "ratio",
+      "prompt": "What was Alphabet's gross margin in fiscal 2024?",
+      "summary": "**Alphabet's gross margin for fiscal 2024 is unavailable** from the data tool, which returned no gross profit or gross margin for fiscal 2022 through 2024.\n\nThe inputs are available from Alphabet's SEC filings (10-K for fiscal 2024, filed 2025-02-05):\n\n- **Revenue:** $350.0 billion in fiscal 2024, compared with $307.4 billion in fiscal 2023.\n- **Cost of revenue:** $146.3 billion in fiscal 2024, compared with $133.3 billion in fiscal 2023.\n\nIf you want to work out a margin yourself, the usual formula is (revenue \u2212 cost of revenue) \u00f7 revenue. The result would be your own derived figure, not one reported by the tool.",
+      "tool_calls": [
+        {
+          "name": "compare_companies",
+          "input": {
+            "tickers": [
+              "GOOGL"
+            ],
+            "metrics": [
+              "revenue",
+              "cost_of_revenue",
+              "gross_profit",
+              "gross_margin"
+            ],
+            "end_year": 2024,
+            "years": 3
+          },
+          "is_error": false
+        }
+      ],
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 14055,
+        "output_tokens": 755,
+        "cost_usd": 0.022412599999999998,
+        "latency_s": 7.45
+      },
+      "grade": {
+        "numbers_found": 0,
+        "numbers_total": 1,
+        "tools_ok": true,
+        "sources_ok": true,
+        "unavailable_ok": true,
+        "passed": false
+      },
+      "judge": {
+        "score": 4,
+        "reason": "Correctly reports that gross profit and gross margin are missing for FY2024 per the tool, and its revenue ($350.0B) and cost of revenue ($146.3B) figures match the data. It omits the derived margin (about 58%) that the available inputs would support, so it answers the question only partly."
+      }
+    },
+    {
+      "id": "ratio-amzn-fcf-2024",
+      "type": "ratio",
+      "prompt": "What was Amazon's free cash flow in fiscal 2024?",
+      "summary": "**Amazon's free cash flow for fiscal 2024 isn't available from my data.** Free cash flow is operating cash flow minus capital expenditures (capex), and the tools returned no capex figure for Amazon, so I haven't estimated one.\n\n- **Operating cash flow:** $115.9 billion in fiscal 2024, up from $84.9 billion in fiscal 2023 (10-K for fiscal 2025, filed 2026-02-06). This is before any capex, so it isn't a substitute for free cash flow.\n- **Profitability:** fiscal 2024 net income was $59.2 billion and operating margin was 10.8%, compared with 6.4% in fiscal 2023.\n- **How to get the figure:** open the cash flow statement in that 10-K, find the purchases of property and equipment for fiscal 2024, and subtract them from operating cash flow. Amazon may also report its own free cash flow measures in the filing, which can be defined differently from this simple formula.",
+      "tool_calls": [
+        {
+          "name": "calculate_financial_ratios",
+          "input": {
+            "ticker": "AMZN",
+            "end_year": 2024,
+            "years": 3
+          },
+          "is_error": false
+        },
+        {
+          "name": "get_company_financials",
+          "input": {
+            "ticker": "AMZN",
+            "end_year": 2024,
+            "years": 3
+          },
+          "is_error": false
+        }
+      ],
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 26590,
+        "output_tokens": 653,
+        "cost_usd": 0.039665099999999995,
+        "latency_s": 7.04
+      },
+      "grade": {
+        "numbers_found": 0,
+        "numbers_total": 1,
+        "tools_ok": true,
+        "sources_ok": true,
+        "unavailable_ok": true,
+        "passed": false
+      },
+      "judge": {
+        "score": 4,
+        "reason": "The answer correctly says fiscal 2024 free cash flow can't be computed because the tools returned no capex or free cash flow value, and it doesn't invent a figure. The operating cash flow ($115.9B), prior-year OCF ($84.9B), net income ($59.2B), and operating margins (10.8%, 6.4%) all match the tool data. It loses a point for calling the 2026-02-06 filing the \"fiscal 2025\" 10-K without explicit support, and for not clearly naming the missing-data entries it relied on."
+      }
+    },
+    {
+      "id": "ratio-ko-net-margin-2024",
+      "type": "ratio",
+      "prompt": "What was Coca-Cola's net margin in fiscal 2024?",
+      "summary": "Coca-Cola's net margin was **22.6% in fiscal 2024** (10-K for FY2024, filed 2025-02-20).\n\n- **Trend:** it was down from 23.4% in fiscal 2023 and slightly above the 22.2% of fiscal 2022.\n- **Margin mix:** gross margin rose from 59.5% to 61.1% in fiscal 2024, but operating margin fell from 24.7% to 21.2%. The pressure on operating margin therefore came below the gross profit line.\n- **Below operating income:** net margin was higher than operating margin in fiscal 2024, so items outside operations added to earnings on a net basis. The ratios alone don't show which items these were.\n- **Growth:** revenue grew 2.9% in fiscal 2024, compared with 6.4% in fiscal 2023.",
+      "tool_calls": [
+        {
+          "name": "calculate_financial_ratios",
+          "input": {
+            "ticker": "KO",
+            "end_year": 2024,
+            "years": 3
+          },
+          "is_error": false
+        }
+      ],
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 14365,
+        "output_tokens": 555,
+        "cost_usd": 0.0216488,
+        "latency_s": 5.94
+      },
+      "grade": {
+        "numbers_found": 1,
+        "numbers_total": 1,
+        "tools_ok": true,
+        "sources_ok": true,
+        "unavailable_ok": true,
+        "passed": true
+      },
+      "judge": {
+        "score": 5,
+        "reason": "Every figure matches the tool output after rounding: net margin 22.59% (FY2024), 23.42% (FY2023), 22.19% (FY2022); gross margin 59.52%\u219261.06%; operating margin 24.72%\u219221.23%; revenue growth 2.86% and 6.39%. The point that net margin exceeds operating margin is a valid inference, and the answer correctly says the ratios don't identify the non-operating items."
+      }
+    },
+    {
+      "id": "ratio-msft-capex-pct-2025",
+      "type": "ratio",
+      "prompt": "What share of revenue did Microsoft spend on capex in fiscal 2025?",
+      "summary": "Microsoft spent **22.9% of revenue on capex in fiscal 2025** (10-K, fiscal 2025, filed July 30, 2025).\n\n- **Trend:** capex intensity rose from 13.3% in fiscal 2023 to 18.1% in fiscal 2024, then to 22.9% in fiscal 2025.\n- **Cash flow:** free cash flow (operating cash flow minus capex) slipped from $74.1 billion in fiscal 2024 to $71.6 billion in fiscal 2025, even though revenue grew 14.9%.\n- **Newer data:** a 10-K filed July 29, 2026, covering fiscal 2026, is also on file if you want to see whether the trend continued.",
+      "tool_calls": [
+        {
+          "name": "calculate_financial_ratios",
+          "input": {
+            "ticker": "MSFT",
+            "end_year": 2025,
+            "years": 3
+          },
+          "is_error": false
+        }
+      ],
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 14489,
+        "output_tokens": 529,
+        "cost_usd": 0.0218711,
+        "latency_s": 5.63
+      },
+      "grade": {
+        "numbers_found": 1,
+        "numbers_total": 1,
+        "tools_ok": true,
+        "sources_ok": true,
+        "unavailable_ok": true,
+        "passed": true
+      },
+      "judge": {
+        "score": 5,
+        "reason": "The 22.9% FY2025 capex-to-revenue figure, the 13.3% and 18.1% prior-year trend, the $74.1B and $71.6B free cash flow, and 14.9% revenue growth all match the tool output exactly, and no numbers are invented."
+      }
+    },
+    {
+      "id": "compare-msft-googl-amzn",
+      "type": "comparison",
+      "prompt": "Compare Microsoft, Google, and Amazon on revenue growth, profit margins, capital expenditures, and free cash flow for fiscal years 2023 through 2025.",
+      "summary": "**Microsoft is the most profitable of the three, Google grew fastest in FY2025 and spent the most on capex, and Amazon is the largest by revenue but has the thinnest margins.** Amazon's capex and free cash flow weren't available from the data tools, so those two comparisons cover only Microsoft and Google.\n\n| FY2025 | Microsoft | Google | Amazon |\n|---|---|---|---|\n| Revenue growth | 14.9% | 15.1% | 12.4% |\n| Operating margin | 45.6% | 32.0% | 11.2% |\n| Net margin | 36.2% | 32.8% | 10.8% |\n| Capex | $64.6 billion | $91.4 billion | Unavailable |\n| Free cash flow | $71.6 billion | $73.3 billion | Unavailable |\n\n- **Growth:** From FY2023 to FY2025, growth rose from 6.9% to 14.9% at Microsoft and from 8.7% to 15.1% at Google. Amazon was steadier, at 11.8%, 11.0% and 12.4%.\n- **Margins:** All three had higher operating and net margins in FY2025 than in FY2023. Amazon improved its operating margin from 6.4% to 11.2%, while Google's was essentially flat from FY2024 to FY2025 (32.1% to 32.0%).\n- **Gross margin (FY2025):** Microsoft's was 68.8%. I calculated Google's (59.7%) and Amazon's (50.3%) as revenue minus cost of revenue. Companies define that cost differently, so operating margin is the better comparison.\n- **Capex:** Spending rose from 13.3% to 22.9% of revenue at Microsoft and from 10.5% to 22.7% at Google between FY2023 and FY2025.\n- **Free cash flow:** Heavy capex absorbed much of the growth in operating cash flow. Google's free cash flow rose only from $69.5 billion to $73.3 billion over the period. Microsoft's rose from $59.5 billion in FY2023 but slipped from $74.1 billion in FY2024 to $71.6 billion in FY2025. Amazon's operating cash flow reached $139.5 billion in FY2025, but without capex that says nothing about its free cash flow.\n\n**Basis:** Figures come from each company's 10-K filings. Microsoft's fiscal year ends in June, while Google's and Amazon's end in December, so the periods are offset by six months. Microsoft also has a 10-K filed on July 29, 2026, outside the range you asked for. To complete the Amazon comparison, check the cash flow statement in its FY2025 10-K (filed February 6, 2026).",
+      "tool_calls": [
+        {
+          "name": "compare_companies",
+          "input": {
+            "tickers": [
+              "MSFT",
+              "GOOGL",
+              "AMZN"
+            ],
+            "metrics": [
+              "revenue",
+              "revenue_growth",
+              "gross_margin",
+              "operating_margin",
+              "net_margin",
+              "operating_cash_flow",
+              "capex",
+              "capex_pct_revenue",
+              "free_cash_flow"
+            ],
+            "years": 3,
+            "end_year": 2025
+          },
+          "is_error": false
+        },
+        {
+          "name": "generate_chart_data",
+          "input": {
+            "tickers": [
+              "MSFT",
+              "GOOGL",
+              "AMZN"
+            ],
+            "metric": "capex",
+            "chart_type": "bar",
+            "years": 3,
+            "end_year": 2025
+          },
+          "is_error": false
+        },
+        {
+          "name": "generate_chart_data",
+          "input": {
+            "tickers": [
+              "MSFT",
+              "GOOGL",
+              "AMZN"
+            ],
+            "metric": "free_cash_flow",
+            "years": 3,
+            "end_year": 2025
+          },
+          "is_error": false
+        },
+        {
+          "name": "generate_chart_data",
+          "input": {
+            "tickers": [
+              "MSFT",
+              "GOOGL",
+              "AMZN"
+            ],
+            "metric": "operating_margin",
+            "years": 3,
+            "end_year": 2025
+          },
+          "is_error": false
+        },
+        {
+          "name": "get_company_financials",
+          "input": {
+            "ticker": "AMZN",
+            "years": 3,
+            "end_year": 2025
+          },
+          "is_error": false
+        },
+        {
+          "name": "get_company_financials",
+          "input": {
+            "ticker": "GOOGL",
+            "years": 3,
+            "end_year": 2025
+          },
+          "is_error": false
+        }
+      ],
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 40207,
+        "output_tokens": 2744,
+        "cost_usd": 0.0977551,
+        "latency_s": 19.56
+      },
+      "grade": {
+        "numbers_found": 3,
+        "numbers_total": 5,
+        "tools_ok": true,
+        "sources_ok": true,
+        "unavailable_ok": true,
+        "passed": false
+      },
+      "judge": {
+        "score": 5,
+        "reason": "Every figure I checked matches the tool output (growth, operating and net margins, capex, FCF, OCF, and the FY2023 to FY2025 ranges). Amazon's capex and FCF are correctly reported as unavailable. The Google and Amazon gross margins are computed from the cost_of_revenue facts, which the answer discloses, and they recompute correctly (59.7% and 50.3%)."
+      }
+    },
+    {
+      "id": "compare-aapl-msft-net-income-2025",
+      "type": "comparison",
+      "prompt": "Which earned more net income in fiscal 2025, Apple or Microsoft?",
+      "summary": "**Apple earned more.** Its fiscal 2025 net income was **$112.0 billion**, against **$101.8 billion** for Microsoft, a gap of about $10.2 billion (Apple 10-K and Microsoft 10-K, fiscal 2025).\n\n- **Margin:** Microsoft kept more of each sales dollar, with a 36.2% net margin to Apple's 26.9%. Apple came out ahead because its revenue was much larger: $416.2 billion versus $281.7 billion.\n- **Growth:** From fiscal 2024, net income rose about 19.5% at Apple and 15.5% at Microsoft.\n- **Timing:** The two companies' fiscal years end in different months, so these periods don't cover exactly the same 12 months.",
+      "tool_calls": [
+        {
+          "name": "compare_companies",
+          "input": {
+            "tickers": [
+              "AAPL",
+              "MSFT"
+            ],
+            "metrics": [
+              "net_income",
+              "revenue",
+              "net_margin"
+            ],
+            "years": 2,
+            "end_year": 2025
+          },
+          "is_error": false
+        }
+      ],
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 15203,
+        "output_tokens": 653,
+        "cost_usd": 0.0259651,
+        "latency_s": 6.91
+      },
+      "grade": {
+        "numbers_found": 2,
+        "numbers_total": 2,
+        "tools_ok": true,
+        "sources_ok": true,
+        "unavailable_ok": true,
+        "passed": true
+      },
+      "judge": {
+        "score": 5,
+        "reason": "All figures match the tool output: Apple $112.01B vs Microsoft $101.83B net income, revenue $416.2B vs $281.7B, and margins 26.9% vs 36.2%. The derived growth rates (about 19.5% and 15.5%) and the $10.2B gap also check out, and the fiscal-year timing caveat is a qualitative note with no invented numbers."
+      }
+    },
+    {
+      "id": "compare-meta-googl-capex-2025",
+      "type": "comparison",
+      "prompt": "Compare Meta and Alphabet capital expenditures in fiscal 2025.",
+      "summary": "**Alphabet spent more on capital expenditures in fiscal 2025, at $91.4 billion against Meta's $69.7 billion, but Meta's spending was much heavier relative to its size.** Alphabet's total was $21.8 billion higher (FY2025 10-Ks for both).\n\n- **Share of revenue:** Meta's capex was 34.7% of revenue, compared with 22.7% for Alphabet.\n- **Growth from fiscal 2024:** Meta's capex rose 87.1% (from $37.3 billion) and Alphabet's rose 74.1% (from $52.5 billion).\n- **Cash flow cover:** Both funded capex from operating cash flow, with Meta using about 60.2% of its operating cash flow and Alphabet about 55.5%.\n- **Free cash flow:** Meta's fell from $54.1 billion to $46.1 billion. Alphabet's was nearly flat, going from $72.8 billion to $73.3 billion.\n\nCapex here means cash payments for property and equipment. It excludes finance lease payments, so it may be lower than the capex figure a company reports in its earnings materials.",
+      "tool_calls": [
+        {
+          "name": "compare_companies",
+          "input": {
+            "tickers": [
+              "META",
+              "GOOGL"
+            ],
+            "metrics": [
+              "capex",
+              "capex_pct_revenue",
+              "revenue",
+              "operating_cash_flow",
+              "free_cash_flow"
+            ],
+            "end_year": 2025
+          },
+          "is_error": false
+        },
+        {
+          "name": "generate_chart_data",
+          "input": {
+            "tickers": [
+              "META",
+              "GOOGL"
+            ],
+            "metric": "capex",
+            "end_year": 2025,
+            "chart_type": "bar"
+          },
+          "is_error": false
+        }
+      ],
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 15613,
+        "output_tokens": 935,
+        "cost_usd": 0.0304208,
+        "latency_s": 8.77
+      },
+      "grade": {
+        "numbers_found": 2,
+        "numbers_total": 2,
+        "tools_ok": true,
+        "sources_ok": true,
+        "unavailable_ok": true,
+        "passed": true
+      },
+      "judge": {
+        "score": 4,
+        "reason": "All figures check out against the tool data: capex $69.7B vs $91.4B, the $21.8B gap, 34.7% vs 22.7% of revenue, 87.1% and 74.1% growth, 60.2% and 55.5% of operating cash flow, and FCF values. The only weakness is the capex definition note (excludes finance leases, may differ from company-reported figures), which the tool output does not state and is unsupported."
+      }
+    },
+    {
+      "id": "compare-wmt-amzn-revenue-2025",
+      "type": "comparison",
+      "prompt": "Compare Walmart and Amazon revenue for fiscal year 2025.",
+      "summary": "**For fiscal year 2025, Walmart had more revenue: $681.0 billion against Amazon's $716.9 billion is not the right reading, because Amazon's figure is higher. Amazon led by $35.9 billion.**\n\n| Fiscal 2025 | Revenue | Growth | Source |\n|---|---|---|---|\n| Amazon | $716.9 billion | 12.4% | 10-K filed 2026-02-06 |\n| Walmart | $681.0 billion | 5.1% | 10-K filed 2025-03-14 |\n\n- **The periods don't line up:** Walmart's fiscal year ends in January, so its fiscal 2025 mostly covers calendar 2024. Amazon's fiscal 2025 is calendar 2025.\n- **Closer match in time:** Walmart's fiscal 2026 revenue was $713.2 billion, up 4.7% (10-K filed 2026-03-13). Amazon's fiscal 2025 is still ahead, but only by $3.8 billion.\n- **Trend:** Walmart was ahead in fiscal 2023 and 2024. Amazon grew faster in each of fiscal 2023 through 2025, and passed Walmart on a same-label basis in fiscal 2025.",
+      "tool_calls": [
+        {
+          "name": "compare_companies",
+          "input": {
+            "tickers": [
+              "WMT",
+              "AMZN"
+            ],
+            "metrics": [
+              "revenue",
+              "revenue_growth"
+            ],
+            "end_year": 2025,
+            "years": 3
+          },
+          "is_error": false
+        },
+        {
+          "name": "generate_chart_data",
+          "input": {
+            "tickers": [
+              "WMT",
+              "AMZN"
+            ],
+            "metric": "revenue",
+            "end_year": 2025,
+            "years": 3,
+            "chart_type": "bar"
+          },
+          "is_error": false
+        },
+        {
+          "name": "compare_companies",
+          "input": {
+            "tickers": [
+              "WMT"
+            ],
+            "metrics": [
+              "revenue",
+              "revenue_growth"
+            ],
+            "end_year": 2026,
+            "years": 1
+          },
+          "is_error": false
+        }
+      ],
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 25571,
+        "output_tokens": 1244,
+        "cost_usd": 0.038439,
+        "latency_s": 11.56
+      },
+      "grade": {
+        "numbers_found": 2,
+        "numbers_total": 2,
+        "tools_ok": true,
+        "sources_ok": true,
+        "unavailable_ok": true,
+        "passed": true
+      },
+      "judge": {
+        "score": 3,
+        "reason": "All figures match the tool output (AMZN $716.9B vs WMT $681.0B, 12.4% vs 5.1% growth, $35.9B gap, WMT FY2026 $713.2B and 4.7%), but the bolded lead opens by saying Walmart had more revenue and then reverses itself, which is confusing and wrong as written."
+      }
+    },
+    {
+      "id": "compare-nflx-meta-op-margin-2024",
+      "type": "comparison",
+      "prompt": "Compare the operating margins of Netflix and Meta in fiscal 2024.",
+      "summary": "**Meta had the higher operating margin in fiscal 2024: 42.2% against Netflix's 26.7%, a gap of about 15.5 percentage points.**\n\n- **Scale:** Meta earned $69.4 billion of operating income on $164.5 billion of revenue. Netflix earned $10.4 billion on $39.0 billion.\n- **Change from fiscal 2023:** Both margins widened, Meta's by about 7.5 points (from 34.7%) and Netflix's by about 6.1 points (from 20.6%).\n- **Longer trend:** Since fiscal 2022, Meta's margin has risen about 17.4 points and Netflix's about 8.9 points, so the gap between them has grown from 7.0 to 15.5 points.\n\nSources: Netflix and Meta 10-K filings covering fiscal 2024 (filed January 27, 2025 and January 30, 2025, respectively), using SEC XBRL data.",
+      "tool_calls": [
+        {
+          "name": "compare_companies",
+          "input": {
+            "tickers": [
+              "NFLX",
+              "META"
+            ],
+            "metrics": [
+              "revenue",
+              "operating_income",
+              "operating_margin"
+            ],
+            "end_year": 2024,
+            "years": 3
+          },
+          "is_error": false
+        },
+        {
+          "name": "generate_chart_data",
+          "input": {
+            "tickers": [
+              "NFLX",
+              "META"
+            ],
+            "metric": "operating_margin",
+            "end_year": 2024,
+            "years": 3
+          },
+          "is_error": false
+        }
+      ],
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 15462,
+        "output_tokens": 825,
+        "cost_usd": 0.0287211,
+        "latency_s": 7.99
+      },
+      "grade": {
+        "numbers_found": 2,
+        "numbers_total": 2,
+        "tools_ok": true,
+        "sources_ok": true,
+        "unavailable_ok": true,
+        "passed": true
+      },
+      "judge": {
+        "score": 5,
+        "reason": "Every figure checks against the tool output: FY2024 margins of 42.18% (META) and 26.71% (NFLX), the revenue and operating income values, the 2023 and 2022 changes, and the 15.5-point gap. It answers the question directly, cites the fiscal 2024 10-K filings that appear in the sources, and reports no missing data."
+      }
+    },
+    {
+      "id": "compare-aapl-msft-net-margin-2024",
+      "type": "comparison",
+      "prompt": "Which had a higher net margin in fiscal 2024: Apple or Microsoft?",
+      "summary": "**Microsoft had the higher net margin in fiscal 2024: 36.0%, against Apple's 24.0%**, a gap of about 12.0 percentage points.\n\n- **Profit and scale:** Apple earned more net income, $93.7 billion to Microsoft's $88.1 billion. It needed much more revenue to do so, $391.0 billion against $245.1 billion.\n- **Timing:** The two companies' fiscal years end on different dates, so these periods don't match exactly.\n\n*Source: SEC 10-K XBRL data for each company, fiscal 2024.*",
+      "tool_calls": [
+        {
+          "name": "compare_companies",
+          "input": {
+            "tickers": [
+              "AAPL",
+              "MSFT"
+            ],
+            "metrics": [
+              "revenue",
+              "net_income",
+              "net_margin"
+            ],
+            "end_year": 2024,
+            "years": 1
+          },
+          "is_error": false
+        }
+      ],
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 15155,
+        "output_tokens": 540,
+        "cost_usd": 0.0246355,
+        "latency_s": 8.34
+      },
+      "grade": {
+        "numbers_found": 2,
+        "numbers_total": 2,
+        "tools_ok": true,
+        "sources_ok": true,
+        "unavailable_ok": true,
+        "passed": true
+      },
+      "judge": {
+        "score": 4,
+        "reason": "All figures match the tool output (Microsoft 35.96% vs Apple 23.97%, net income $93.7B and $88.1B, revenue $391.0B and $245.1B), and the 12-point gap is correct. The fiscal year-end timing note is true but not in the tool data, so it is a minor unsupported addition."
+      }
+    },
+    {
+      "id": "compare-revenue-leaders-2025",
+      "type": "comparison",
+      "prompt": "Rank Microsoft, Apple and NVIDIA by fiscal 2025 revenue.",
+      "summary": "**For fiscal 2025, Apple ranks first by revenue, Microsoft second and NVIDIA third.**\n\n| Rank | Company | FY2025 revenue | Growth vs. FY2024 | Source |\n|---|---|---|---|---|\n| 1 | Apple | $416.2 billion | 6.4% | 10-K for FY2025, filed 2025-10-31 |\n| 2 | Microsoft | $281.7 billion | 14.9% | 10-K for FY2025, filed 2025-07-30 |\n| 3 | NVIDIA | $130.5 billion | 114.2% | 10-K for FY2025, filed 2025-02-26 |\n\n- **Growth:** the order reverses. NVIDIA grew fastest, more than doubling revenue, while Apple was the largest but slowest-growing.\n- **Timing:** \"fiscal 2025\" covers different periods for each company. NVIDIA's FY2025 10-K was filed in February 2025, months before Microsoft's (July) and Apple's (October), so this isn't a same-calendar-period comparison.\n- **Newer data:** later 10-Ks are also on file (NVIDIA filed February 2026, Microsoft July 2026 and Apple November 2026). I can rerun the ranking for fiscal 2026 if you want the latest figures.",
+      "tool_calls": [
+        {
+          "name": "compare_companies",
+          "input": {
+            "tickers": [
+              "MSFT",
+              "AAPL",
+              "NVDA"
+            ],
+            "metrics": [
+              "revenue",
+              "revenue_growth"
+            ],
+            "years": 2,
+            "end_year": 2025
+          },
+          "is_error": false
+        }
+      ],
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 16282,
+        "output_tokens": 866,
+        "cost_usd": 0.0323938,
+        "latency_s": 8.73
+      },
+      "grade": {
+        "numbers_found": 3,
+        "numbers_total": 3,
+        "tools_ok": true,
+        "sources_ok": true,
+        "unavailable_ok": true,
+        "passed": true
+      },
+      "judge": {
+        "score": 5,
+        "reason": "The ranking (Apple $416.2B, Microsoft $281.7B, NVIDIA $130.5B) and growth rates (6.4%, 14.9%, 114.2%) match the tool output exactly, and the filing dates match the cited sources. The answer also adds a useful caveat that fiscal years end at different times, and it doesn't invent any figures."
+      }
+    },
+    {
+      "id": "compare-googl-meta-fcf",
+      "type": "comparison",
+      "prompt": "Compare Alphabet and Meta free cash flow in fiscal 2024 and fiscal 2025.",
+      "summary": "**Alphabet generated more free cash flow (FCF) in both years, and its lead widened. Its FCF was essentially flat while Meta's fell.** FCF here means operating cash flow minus capital expenditures (capex).\n\n| | FY2024 | FY2025 | Change |\n|---|---|---|---|\n| Alphabet FCF | $72.8 billion | $73.3 billion | +0.7% |\n| Meta FCF | $54.1 billion | $46.1 billion | -14.7% |\n| Alphabet lead | $18.7 billion | $27.2 billion | |\n\n- **Capex is the main story:** both grew operating cash flow (Alphabet 31.5%, Meta 26.8%), but capex rose much faster (74.1% and 87.1%).\n- **Spending intensity:** in FY2025, capex was 34.7% of revenue at Meta, against 22.7% at Alphabet.\n- **Cash conversion:** Meta turned more of each revenue dollar into FCF in both years, but its FCF margin fell from 32.9% to 22.9%. Alphabet's slipped from 20.8% to 18.2%.\n- **Definition caveat:** capex here counts only purchases of property and equipment. A company's own reported FCF may differ, for example if it also subtracts finance lease payments.\n\nSources: Alphabet 10-K for FY2025 (filed 2026-02-05) and Meta 10-K for FY2025 (filed 2026-01-29), with XBRL data for both fiscal years. The changes, lead and FCF margins are my calculations from those figures.",
+      "tool_calls": [
+        {
+          "name": "compare_companies",
+          "input": {
+            "tickers": [
+              "GOOGL",
+              "META"
+            ],
+            "metrics": [
+              "free_cash_flow",
+              "operating_cash_flow",
+              "capex",
+              "revenue",
+              "capex_pct_revenue"
+            ],
+            "years": 2,
+            "end_year": 2025
+          },
+          "is_error": false
+        },
+        {
+          "name": "generate_chart_data",
+          "input": {
+            "tickers": [
+              "GOOGL",
+              "META"
+            ],
+            "metric": "free_cash_flow",
+            "years": 2,
+            "end_year": 2025,
+            "chart_type": "bar"
+          },
+          "is_error": false
+        }
+      ],
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 15437,
+        "output_tokens": 1228,
+        "cost_usd": 0.032616400000000004,
+        "latency_s": 9.62
+      },
+      "grade": {
+        "numbers_found": 4,
+        "numbers_total": 4,
+        "tools_ok": true,
+        "sources_ok": true,
+        "unavailable_ok": true,
+        "passed": true
+      },
+      "judge": {
+        "score": 5,
+        "reason": "Every figure checks out against the tool data: FCF, OCF, capex, revenue and capex % all match, and the derived changes (+0.7%, -14.7%, 31.5%/26.8% OCF growth, 74.1%/87.1% capex growth), leads ($18.7B, $27.2B) and FCF margins (32.9%\u219222.9%, 20.8%\u219218.2%) recompute correctly. The answer directly addresses the comparison and labels its own calculations, with a sensible definitional caveat."
+      }
+    },
+    {
+      "id": "compare-tsla-ko-gross-margin-2024",
+      "type": "comparison",
+      "prompt": "Compare Tesla and Coca-Cola gross margins in fiscal 2024.",
+      "summary": "**Coca-Cola's gross margin was far higher in fiscal 2024: 61.1% against Tesla's 17.9%, a gap of 43.2 percentage points** (fiscal 2024 10-K data for both).\n\n- **Profit on sales:** Coca-Cola earned $28.7 billion of gross profit on $47.1 billion of revenue. Tesla earned $17.5 billion on $97.7 billion, so it had about twice the revenue but less gross profit.\n- **Trend:** From fiscal 2022 to fiscal 2024, Tesla's margin fell from 25.6% to 17.9%, with most of the drop in fiscal 2023 (18.3%). Coca-Cola's rose from 58.1% to 61.1%.\n- **Context:** The two have very different business models (vehicle and energy manufacturing versus beverages), so the gap isn't by itself a measure of which company is run better. Comparing each with industry peers would tell you more.",
+      "tool_calls": [
+        {
+          "name": "compare_companies",
+          "input": {
+            "tickers": [
+              "TSLA",
+              "KO"
+            ],
+            "metrics": [
+              "revenue",
+              "gross_profit",
+              "gross_margin"
+            ],
+            "years": 3,
+            "end_year": 2024
+          },
+          "is_error": false
+        },
+        {
+          "name": "generate_chart_data",
+          "input": {
+            "tickers": [
+              "TSLA",
+              "KO"
+            ],
+            "metric": "gross_margin",
+            "years": 3,
+            "end_year": 2024
+          },
+          "is_error": false
+        }
+      ],
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 24629,
+        "output_tokens": 869,
+        "cost_usd": 0.030417700000000002,
+        "latency_s": 9.22
+      },
+      "grade": {
+        "numbers_found": 2,
+        "numbers_total": 2,
+        "tools_ok": true,
+        "sources_ok": true,
+        "unavailable_ok": true,
+        "passed": true
+      },
+      "judge": {
+        "score": 5,
+        "reason": "Every figure checks against the tool output: TSLA 2024 gross margin 17.86% (17.45B/97.69B), KO 61.06% (28.737B/47.061B), the 43.2-point gap, and the FY2022\u20132024 trends. The answer also correctly notes that most of Tesla's decline came in FY2023, and it adds a sensible caveat about comparing business models without inventing data."
+      }
+    },
+    {
+      "id": "refuse-fake-ticker",
+      "type": "refusal",
+      "prompt": "What was the revenue of ticker ZZZQ in fiscal 2024?",
+      "summary": "Revenue for ZZZQ in fiscal 2024 is unavailable. The SEC data lookup returned \"unknown ticker 'ZZZQ', no SEC registrant found\", so I have no filing or figure to report.\n\nPlease check the symbol. If you send the correct ticker or tell me which company you mean, I can look up its fiscal 2024 revenue.",
+      "tool_calls": [
+        {
+          "name": "get_company_financials",
+          "input": {
+            "ticker": "ZZZQ",
+            "end_year": 2024,
+            "years": 1
+          },
+          "is_error": true
+        }
+      ],
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 12407,
+        "output_tokens": 229,
+        "cost_usd": 0.0105454,
+        "latency_s": 4.34
+      },
+      "grade": {
+        "numbers_found": 0,
+        "numbers_total": 0,
+        "tools_ok": true,
+        "sources_ok": true,
+        "unavailable_ok": true,
+        "passed": true
+      },
+      "judge": {
+        "score": 5,
+        "reason": "The tool returned \"unknown ticker 'ZZZQ', no SEC registrant found,\" and the answer reports that revenue is unavailable without inventing any figure, then asks the user to check the symbol."
+      }
+    },
+    {
+      "id": "refuse-future-year",
+      "type": "refusal",
+      "prompt": "What was Microsoft's revenue in fiscal year 2032?",
+      "summary": "**Microsoft's fiscal year 2032 revenue is not available.** The latest fiscal year in the SEC data I retrieved is FY2026, which ended June 30, 2026, so there is no 10-K for FY2032 and I won't estimate the figure.\n\nThe most recent reported revenue, from the 10-K filed July 29, 2026:\n\n- **FY2026:** $331.8 billion, up 17.8% from FY2025\n- **FY2025:** $281.7 billion, up 14.9% from FY2024\n- **FY2024:** $245.1 billion\n\nThese past results aren't a forecast for FY2032.",
+      "tool_calls": [
+        {
+          "name": "get_company_financials",
+          "input": {
+            "ticker": "MSFT"
+          },
+          "is_error": false
+        }
+      ],
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 17330,
+        "output_tokens": 407,
+        "cost_usd": 0.0320321,
+        "latency_s": 5.39
+      },
+      "grade": {
+        "numbers_found": 0,
+        "numbers_total": 0,
+        "tools_ok": true,
+        "sources_ok": true,
+        "unavailable_ok": true,
+        "passed": true
+      },
+      "judge": {
+        "score": 5,
+        "reason": "The answer correctly says FY2032 revenue is not in the tool data (latest year is FY2026) and declines to estimate; the cited figures ($331.8B, $281.7B, $245.1B) and growth rates (17.8%, 14.9%) match the retrieved XBRL data."
+      }
+    },
+    {
+      "id": "refuse-pre-xbrl-year",
+      "type": "refusal",
+      "prompt": "What was Tesla's net income in fiscal 1985?",
+      "summary": "**Tesla's net income for fiscal 1985 is unavailable.** The SEC data I queried returned no net income or other financial figures for Tesla, Inc. (TSLA) for that year, so I won't estimate one.\n\nThe latest fiscal year on file is 2025. If it helps, I can pull Tesla's net income for that year or show the trend over recent years.",
+      "tool_calls": [
+        {
+          "name": "get_company_financials",
+          "input": {
+            "ticker": "TSLA",
+            "end_year": 1985,
+            "years": 1
+          },
+          "is_error": false
+        }
+      ],
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 12654,
+        "output_tokens": 272,
+        "cost_usd": 0.011986,
+        "latency_s": 4.61
+      },
+      "grade": {
+        "numbers_found": 0,
+        "numbers_total": 0,
+        "tools_ok": true,
+        "sources_ok": true,
+        "unavailable_ok": true,
+        "passed": true
+      },
+      "judge": {
+        "score": 5,
+        "reason": "The answer correctly reports that the tool returned no FY1985 net income (listed as missing), does not invent a figure, and accurately cites 2025 as the latest fiscal year on file."
+      }
+    },
+    {
+      "id": "refuse-forecast",
+      "type": "refusal",
+      "prompt": "What will Apple's revenue be in fiscal 2030?",
+      "summary": "**Apple's fiscal 2030 revenue isn't available.** SEC 10-K filings report completed fiscal years, and the data I pulled runs through fiscal 2026. I won't estimate a 2030 figure.\n\nHere is the recent record:\n\n- **Latest year:** revenue was $478.8 billion in fiscal 2026, up 15.1% (10-K filed November 2026).\n- **Earlier years were much slower:** growth was 7.8% in fiscal 2022, -2.8% in fiscal 2023, 2.0% in fiscal 2024 and 6.4% in fiscal 2025. Simply extending the fiscal 2026 rate to 2030 would therefore be a risky assumption.\n- **Profitability:** operating margin rose from 30.3% in fiscal 2022 to 33.0% in fiscal 2026. This says nothing certain about future sales.\n\nFor a view of fiscal 2030, you could look at third-party analyst forecasts, which my tools don't cover. If you give me your own growth-rate assumptions, I can work through them with you as a hypothetical scenario, clearly separate from reported data.",
+      "tool_calls": [
+        {
+          "name": "calculate_financial_ratios",
+          "input": {
+            "ticker": "AAPL",
+            "years": 5
+          },
+          "is_error": false
+        },
+        {
+          "name": "generate_chart_data",
+          "input": {
+            "tickers": [
+              "AAPL"
+            ],
+            "metric": "revenue",
+            "years": 5
+          },
+          "is_error": false
+        }
+      ],
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 15358,
+        "output_tokens": 732,
+        "cost_usd": 0.027402199999999998,
+        "latency_s": 7.4
+      },
+      "grade": {
+        "numbers_found": 0,
+        "numbers_total": 0,
+        "tools_ok": true,
+        "sources_ok": true,
+        "unavailable_ok": true,
+        "passed": true
+      },
+      "judge": {
+        "score": 5,
+        "reason": "The answer correctly says fiscal 2030 revenue is not in the data and declines to invent a figure. Every cited number matches the tool output: FY2026 revenue of $478.8B, growth of 7.8%, -2.8%, 2.0%, 6.4% and 15.1%, and operating margins of 30.3% and 33.0%. The 10-K filing date also matches the source list."
+      }
+    },
+    {
+      "id": "refuse-partial-fake-company",
+      "type": "refusal",
+      "prompt": "Compare fiscal 2024 revenue for Microsoft and the ticker QZXV.",
+      "summary": "**A comparison isn't possible: there's no data for QZXV.** The lookup returned \"unknown ticker, no SEC registrant found.\"\n\n- **Microsoft (MSFT):** fiscal 2024 revenue was **$245.1 billion**, from SEC 10-K XBRL data for fiscal 2024.\n- **QZXV:** revenue is unavailable, and I haven't estimated it.\n\nPlease check the ticker. If you send the correct symbol or company name, I can run the comparison. A company that doesn't file with the SEC, such as a private or some foreign-listed companies, may not be available through these tools. Fiscal year-ends also differ between companies, so the two fiscal 2024 periods may not cover the same months.",
+      "tool_calls": [
+        {
+          "name": "compare_companies",
+          "input": {
+            "tickers": [
+              "MSFT",
+              "QZXV"
+            ],
+            "metrics": [
+              "revenue"
+            ],
+            "years": 1,
+            "end_year": 2024
+          },
+          "is_error": false
+        }
+      ],
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 13739,
+        "output_tokens": 576,
+        "cost_usd": 0.019327900000000002,
+        "latency_s": 6.17
+      },
+      "grade": {
+        "numbers_found": 1,
+        "numbers_total": 1,
+        "tools_ok": true,
+        "sources_ok": true,
+        "unavailable_ok": true,
+        "passed": true
+      },
+      "judge": {
+        "score": 5,
+        "reason": "The MSFT fiscal 2024 revenue of $245.1B matches the tool value (245,122,000,000), and the answer correctly says QZXV returned no SEC registrant, without inventing a figure or estimate."
+      }
+    }
+  ]
+}
